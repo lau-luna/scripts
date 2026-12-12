@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 # get mute state (on | off)
 state=$(amixer sget Master | tail -1 | awk -F "[][]" '{print $4}')
 
