@@ -1,0 +1,23 @@
+#/bin/bash
+# get mute state (on | off)
+state=$(amixer sget Master | tail -1 | awk -F "[][]" '{print $4}')
+
+# volume precentage
+sound_perc=$(amixer sget Master | tail -1 | awk -F "[][]" '{print $2}') 
+clean_sound_perc="${sound_perc%\%}"
+
+icon=""
+
+if [[ "$state" == "on" ]]; then
+  if (("$clean_sound_perc" >= 0 && "$clean_sound_perc" <= 33)); then
+    icon="\U000f057f" 
+  elif (("$clean_sound_perc" >= 34 && "$clean_sound_perc" <= 66)); then
+    icon="\U000f0580"
+  elif (("$clean_sound_perc" >= 66 && "$clean_sound_perc" <= 100)); then
+    icon="\U000f057e"
+  fi
+else
+  icon="\U000f075f"
+fi
+
+printf "$icon %s\\n" "$sound_perc"

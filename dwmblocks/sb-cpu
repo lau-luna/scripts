@@ -1,0 +1,10 @@
+#!/bin/bash
+TZ_ID=7
+
+cpu_usage="$(top -bn1 | head -3 | awk 'NR==3 {print $2}')"
+cpu_temp=$(cat /sys/class/thermal/thermal_zone"$TZ_ID"/temp)
+cpu_temp_c=$(expr $cpu_temp / 1000)
+
+icon=""
+
+printf "%s %s%% - %sºC\\n" "$icon" "$cpu_usage" "$cpu_temp_c"

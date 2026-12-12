@@ -1,0 +1,21 @@
+#!/bin/bash
+# Usage:
+#   change-wallpaper | opens yazi to pick an image from WALLPAPER_DIR
+#   change-wallpaper "path/to/wallpaper" | changes it from the given path
+#
+# dependencies: xwallpaper, yazi
+
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers/"
+XWALLPAPER_COMMAND="xwallpaper --zoom "
+
+if [[ "$#" -eq 0 ]]; then
+  yazi --chooser-file=/tmp/picked "$WALLPAPER_DIR"
+  path="$(cat /tmp/picked)"
+  escaped="${path// /\\ }"
+  xwallpaper --zoom "$path"
+  xwal="xwallpaper --zoom \"$escaped\""
+  sed -i '/xwallpaper/c\'"$xwal" ~/.xinitrc
+else 
+  xwallpaper --zoom "$1"
+  xwal
+fi

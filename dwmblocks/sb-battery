@@ -1,0 +1,27 @@
+#!/bin/bash
+bat_perc=$(upower --battery | grep "percentage" | awk '{print $2}')
+bat_perc_clean="${bat_perc//%}"
+bat=$(expr $bat_perc_clean / 10) 
+
+icon=""
+case $bat in
+  0) icon="󰁺" ;;
+  1) icon="󰁻" ;;
+  2) icon="󰁼" ;;
+  3) icon="󰁽" ;;
+  4) icon="󰁾" ;;
+  5) icon="󰁿" ;;
+  6) icon="󰂀" ;;
+  7) icon="󰂁" ;;
+  8) icon="󰂂" ;;
+  9) icon="󰂂" ;;
+  10) icon="󰁹" ;;
+esac
+
+state=$(upower --battery | grep "state" | awk '{print $2}')
+lightning=" "
+if [[ $state != "discharging" ]]; then
+  lightning="󱐋"
+fi
+
+printf "%s%s %s\\n" "$icon" "$lightning" "$bat_perc"
