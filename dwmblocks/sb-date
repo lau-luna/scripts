@@ -1,4 +1,31 @@
 #!/bin/bash
+# Prints the date
+# Dependencies: cal, dunst
+# Left click: shows current month
+# Right click: shows current year
+
+# NOTIFICATION
+notify() {
+  if [ "$(dunstctl count displayed)" == 0 ] ; then
+    dunstify --timeout=0 "$1" "$2"
+  else
+    dunstctl close
+  fi
+}
+
+monthTitle="$(cal --color=never | head -1)"
+monthBody="$(cal --color=never | tail -7)"
+
+yearTitle="$(cal -y --color=never | head -1)"
+yearBody="$(cal -y --color=never | tail -32)"
+
+case $BLOCK_BUTTON in
+  1) notify "$monthTitle" "$monthBody";;
+  3) notify "$yearTitle" "$yearBody" ;;
+esac
+
+# BAR Module
+
 date="$(date '+%a.%d %b.%Y')"
 icon=""
 printf "%s %s\\n" "$icon" "$date"
