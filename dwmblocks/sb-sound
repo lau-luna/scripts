@@ -1,4 +1,13 @@
 #!/bin/bash
+# Shows the volume percentage on the status bar and opens pavucontrol
+# Depencencies: amixer, pavucontrol
+# Left click: open pavucontrol
+
+# Click
+case $BLOCK_BUTTON in
+  1) pavucontrol ;;
+esac
+
 # get mute state (on | off)
 state=$(amixer sget Master | tail -1 | awk -F "[][]" '{print $4}')
 
